@@ -1,0 +1,3228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Smart Hospital Dashboard</title>
+
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:
+        #f1f5f9;
+
+    color:
+        #0f172a;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.header {
+
+    height: 75px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0f172a,
+            #123c69,
+            #0e7490
+        );
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 30px;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,0.15);
+}
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+.logo-icon {
+
+    font-size: 35px;
+}
+
+.logo h1 {
+
+    font-size: 21px;
+}
+
+.logo p {
+
+    font-size: 12px;
+
+    opacity: 0.8;
+}
+
+.user-area {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+.user-info {
+
+    text-align: right;
+}
+
+.user-name {
+
+    font-weight: bold;
+}
+
+.user-role {
+
+    font-size: 12px;
+
+    opacity: 0.8;
+
+    text-transform: uppercase;
+}
+
+.logout-btn {
+
+    background:
+        rgba(255,255,255,0.15);
+
+    border:
+        1px solid rgba(255,255,255,0.3);
+
+    color: white;
+
+    padding: 10px 16px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+
+    background:
+        rgba(255,255,255,0.25);
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.main {
+
+    max-width: 1400px;
+
+    margin: auto;
+
+    padding: 30px;
+}
+
+
+/* =====================================================
+   WELCOME
+===================================================== */
+
+.welcome {
+
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+
+    font-size: 28px;
+
+    margin-bottom: 6px;
+}
+
+.welcome p {
+
+    color:
+        #64748b;
+}
+
+
+/* =====================================================
+   PANELS
+===================================================== */
+
+.role-panel {
+
+    display: none;
+}
+
+.role-panel.active {
+
+    display: block;
+}
+
+
+/* =====================================================
+   CARDS
+===================================================== */
+
+.cards {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+}
+
+.card {
+
+    background: white;
+
+    border-radius: 18px;
+
+    padding: 22px;
+
+    box-shadow:
+        0 5px 20px rgba(15,23,42,0.06);
+
+    border:
+        1px solid #e2e8f0;
+}
+
+.card-title {
+
+    color:
+        #64748b;
+
+    font-size: 13px;
+
+    margin-bottom: 10px;
+}
+
+.card-value {
+
+    font-size: 32px;
+
+    font-weight: bold;
+
+    color:
+        #0f172a;
+}
+
+.card-small {
+
+    font-size: 12px;
+
+    margin-top: 6px;
+
+    color:
+        #94a3b8;
+}
+
+
+/* =====================================================
+   SECTIONS
+===================================================== */
+
+.section {
+
+    background: white;
+
+    border-radius: 18px;
+
+    padding: 25px;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 5px 20px rgba(15,23,42,0.05);
+
+    border:
+        1px solid #e2e8f0;
+}
+
+.section-title {
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    margin-bottom: 6px;
+}
+
+.section-subtitle {
+
+    color:
+        #64748b;
+
+    font-size: 13px;
+
+    margin-bottom: 20px;
+}
+
+
+/* =====================================================
+   FORM
+===================================================== */
+
+.form-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 18px;
+}
+
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.form-group.full {
+
+    grid-column:
+        1 / -1;
+}
+
+label {
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    color:
+        #334155;
+}
+
+input,
+select,
+textarea {
+
+    width: 100%;
+
+    padding: 12px 14px;
+
+    border:
+        1px solid #cbd5e1;
+
+    border-radius: 10px;
+
+    outline: none;
+
+    font-family: inherit;
+}
+
+textarea {
+
+    min-height: 100px;
+
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+
+    border-color:
+        #0e7490;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(14,116,144,0.1);
+}
+
+
+/* =====================================================
+   BUTTON
+===================================================== */
+
+.btn {
+
+    border: none;
+
+    padding: 12px 20px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    font-size: 14px;
+}
+
+.btn-primary {
+
+    background:
+        linear-gradient(
+            135deg,
+            #0f766e,
+            #0e7490
+        );
+
+    color: white;
+}
+
+.btn-success {
+
+    background:
+        #16a34a;
+
+    color: white;
+}
+
+.btn-danger {
+
+    background:
+        #dc2626;
+
+    color: white;
+}
+
+.btn-secondary {
+
+    background:
+        #e2e8f0;
+
+    color:
+        #334155;
+}
+
+.btn:hover {
+
+    opacity: 0.9;
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.table-wrapper {
+
+    overflow-x: auto;
+}
+
+table {
+
+    width: 100%;
+
+    border-collapse:
+        collapse;
+}
+
+th {
+
+    background:
+        #f8fafc;
+
+    color:
+        #475569;
+
+    font-size: 12px;
+
+    text-transform: uppercase;
+
+    padding: 14px;
+
+    text-align: left;
+
+    border-bottom:
+        1px solid #e2e8f0;
+}
+
+td {
+
+    padding: 14px;
+
+    border-bottom:
+        1px solid #f1f5f9;
+
+    font-size: 13px;
+}
+
+tr:hover td {
+
+    background:
+        #f8fafc;
+}
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+.status {
+
+    display: inline-block;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+}
+
+.status-waiting {
+
+    background:
+        #fef3c7;
+
+    color:
+        #92400e;
+}
+
+.status-completed {
+
+    background:
+        #dcfce7;
+
+    color:
+        #166534;
+}
+
+.status-overdue {
+
+    background:
+        #fee2e2;
+
+    color:
+        #991b1b;
+}
+
+.status-today {
+
+    background:
+        #dbeafe;
+
+    color:
+        #1e40af;
+}
+
+.status-upcoming {
+
+    background:
+        #dcfce7;
+
+    color:
+        #166534;
+}
+
+
+/* =====================================================
+   TOKEN BOX
+===================================================== */
+
+.token-box {
+
+    background:
+        linear-gradient(
+            135deg,
+            #0f766e,
+            #0e7490
+        );
+
+    color: white;
+
+    border-radius: 20px;
+
+    padding: 35px;
+
+    text-align: center;
+
+    margin-bottom: 20px;
+}
+
+.token-label {
+
+    font-size: 14px;
+
+    opacity: 0.85;
+}
+
+.token-number {
+
+    font-size: 70px;
+
+    font-weight: bold;
+
+    margin: 5px 0;
+}
+
+.token-info {
+
+    font-size: 14px;
+
+    opacity: 0.9;
+}
+
+
+/* =====================================================
+   INFO GRID
+===================================================== */
+
+.info-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.info-box {
+
+    background:
+        #f8fafc;
+
+    border:
+        1px solid #e2e8f0;
+
+    border-radius: 14px;
+
+    padding: 18px;
+
+    text-align: center;
+}
+
+.info-box h3 {
+
+    font-size: 26px;
+
+    margin-bottom: 5px;
+}
+
+.info-box p {
+
+    font-size: 12px;
+
+    color:
+        #64748b;
+}
+
+
+/* =====================================================
+   NOTICE
+===================================================== */
+
+.notice {
+
+    padding: 15px;
+
+    border-radius: 12px;
+
+    background:
+        #eff6ff;
+
+    border:
+        1px solid #bfdbfe;
+
+    color:
+        #1e40af;
+
+    font-size: 13px;
+
+    margin-bottom: 20px;
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+.search-row {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+.search-row input {
+
+    flex: 1;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .cards {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .info-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+
+    .header {
+
+        height: auto;
+
+        padding: 15px;
+
+        gap: 15px;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .user-area {
+
+        width: 100%;
+
+        justify-content: space-between;
+    }
+
+    .main {
+
+        padding: 18px;
+    }
+
+    .cards {
+
+        grid-template-columns: 1fr;
+    }
+
+    .info-grid {
+
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .form-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+
+        grid-column:
+            auto;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="header">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            🏥
+        </div>
+
+        <div>
+
+            <h1>
+                Smart Hospital
+            </h1>
+
+            <p>
+                Queue & Medical Management
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="user-area">
+
+        <div class="user-info">
+
+            <div
+                class="user-name"
+                id="userName">
+                Loading...
+            </div>
+
+            <div
+                class="user-role"
+                id="userRole">
+                -
+            </div>
+
+        </div>
+
+        <button
+            class="logout-btn"
+            onclick="logout()">
+
+            Logout
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<main class="main">
+
+
+<!-- =====================================================
+     WELCOME
+===================================================== -->
+
+<div class="welcome">
+
+    <h2 id="welcomeText">
+        Welcome
+    </h2>
+
+    <p id="welcomeSubtext">
+        Smart Hospital Management Dashboard
+    </p>
+
+</div>
+
+
+<!-- =====================================================
+     ADMIN PANEL
+===================================================== -->
+
+<section
+    id="adminPanel"
+    class="role-panel">
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="card-title">
+                Total Patients
+            </div>
+
+            <div
+                class="card-value"
+                id="adminPatients">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                Total Visits
+            </div>
+
+            <div
+                class="card-value"
+                id="adminVisits">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                Queue Entries
+            </div>
+
+            <div
+                class="card-value"
+                id="adminQueue">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                Pending Follow-ups
+            </div>
+
+            <div
+                class="card-value"
+                id="adminFollowups">
+                0
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MEDICAL RECORD -->
+
+    <div class="section">
+
+        <div class="section-title">
+            Medical Report Entry
+        </div>
+
+        <div class="section-subtitle">
+            Admin only - enter patient medical information
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>
+                    Patient ID
+                </label>
+
+                <input
+                    id="adminPatientId"
+                    placeholder="Example: P001">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Token Number
+                </label>
+
+                <input
+                    id="adminToken"
+                    type="number"
+                    placeholder="Token">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Visit Date
+                </label>
+
+                <input
+                    id="adminVisitDate"
+                    type="date">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Doctor
+                </label>
+
+                <input
+                    id="adminDoctor"
+                    placeholder="Doctor name">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Disease
+                </label>
+
+                <input
+                    id="adminDisease"
+                    placeholder="Disease">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Diagnosis
+                </label>
+
+                <input
+                    id="adminDiagnosis"
+                    placeholder="Diagnosis">
+
+            </div>
+
+
+            <div class="form-group full">
+
+                <label>
+                    Prescription
+                </label>
+
+                <textarea
+                    id="adminPrescription"
+                    placeholder="Enter prescription">
+                </textarea>
+
+            </div>
+
+
+            <div class="form-group full">
+
+                <label>
+                    Notes
+                </label>
+
+                <textarea
+                    id="adminNotes"
+                    placeholder="Additional notes">
+                </textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Next Check-up
+                </label>
+
+                <input
+                    id="adminNextCheckup"
+                    type="date">
+
+            </div>
+
+        </div>
+
+
+        <br>
+
+        <button
+            class="btn btn-primary"
+            onclick="saveMedicalRecord()">
+
+            Save Medical Record
+
+        </button>
+
+    </div>
+
+
+    <!-- HISTORY -->
+
+    <div class="section">
+
+        <div class="section-title">
+            Patient Medical History
+        </div>
+
+        <div class="section-subtitle">
+            Search patient and view previous records
+        </div>
+
+        <div class="search-row">
+
+            <input
+                id="adminHistoryPatientId"
+                placeholder="Enter Patient ID">
+
+            <button
+                class="btn btn-secondary"
+                onclick="loadHistory(
+                    document.getElementById('adminHistoryPatientId').value
+                )">
+
+                Search History
+
+            </button>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Date</th>
+                        <th>Disease</th>
+                        <th>Diagnosis</th>
+                        <th>Prescription</th>
+                        <th>Doctor</th>
+                        <th>Next Check-up</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="adminHistoryTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOLLOWUPS -->
+
+    <div class="section">
+
+        <div class="section-title">
+            Follow-up Management
+        </div>
+
+        <div class="section-subtitle">
+            View upcoming and overdue follow-up patients
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Patient</th>
+                        <th>Phone</th>
+                        <th>Check-up</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="adminFollowupTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     RECEPTIONIST PANEL
+===================================================== -->
+
+<section
+    id="receptionistPanel"
+    class="role-panel">
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="card-title">
+                Waiting
+            </div>
+
+            <div
+                class="card-value"
+                id="recepWaiting">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                Completed
+            </div>
+
+            <div
+                class="card-value"
+                id="recepCompleted">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                Total Patients
+            </div>
+
+            <div
+                class="card-value"
+                id="recepPatients">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                Crowd
+            </div>
+
+            <div
+                class="card-value"
+                id="recepCrowd">
+                LOW
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOKEN -->
+
+    <div class="section">
+
+        <div class="section-title">
+            Generate Patient Token
+        </div>
+
+        <div class="section-subtitle">
+            Enter registered patient ID
+        </div>
+
+        <div class="search-row">
+
+            <input
+                id="recepPatientId"
+                placeholder="Example: P001">
+
+            <button
+                class="btn btn-primary"
+                onclick="generateToken()">
+
+                Generate Token
+
+            </button>
+
+        </div>
+
+        <div
+            id="tokenResult"
+            class="notice"
+            style="display:none;">
+
+        </div>
+
+    </div>
+
+
+    <!-- QUEUE -->
+
+    <div class="section">
+
+        <div class="section-title">
+            Live Queue
+        </div>
+
+        <div class="section-subtitle">
+            Current patients waiting
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Position</th>
+                        <th>Token</th>
+                        <th>Patient ID</th>
+                        <th>Name</th>
+                        <th>People Ahead</th>
+                        <th>Estimated Wait</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="recepQueueTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <br>
+
+        <button
+            class="btn btn-success"
+            onclick="completeNextToken()">
+
+            Complete Next Token
+
+        </button>
+
+    </div>
+
+
+    <!-- FOLLOWUPS -->
+
+    <div class="section">
+
+        <div class="section-title">
+            Follow-up Patients
+        </div>
+
+        <div class="section-subtitle">
+            Receptionist can call and update follow-up status
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Patient</th>
+                        <th>Phone</th>
+                        <th>Check-up</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="recepFollowupTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     DOCTOR PANEL
+===================================================== -->
+
+<section
+    id="doctorPanel"
+    class="role-panel">
+
+    <div class="notice">
+
+        <strong>Doctor View Only:</strong>
+
+        Doctor can view patient details and previous
+        medical history.
+
+        Medical reports, diagnosis and prescription
+        are entered by the Admin.
+
+    </div>
+
+
+    <div class="section">
+
+        <div class="section-title">
+            Patient Details
+        </div>
+
+        <div class="section-subtitle">
+            View registered patients
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Phone</th>
+                        <th>Last Visit</th>
+                        <th>History</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="doctorPatientTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <div class="section">
+
+        <div class="section-title">
+            Previous Medical History
+        </div>
+
+        <div class="search-row">
+
+            <input
+                id="doctorHistoryPatientId"
+                placeholder="Enter Patient ID">
+
+            <button
+                class="btn btn-secondary"
+                onclick="loadHistory(
+                    document.getElementById('doctorHistoryPatientId').value
+                )">
+
+                View History
+
+            </button>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Date</th>
+                        <th>Disease</th>
+                        <th>Diagnosis</th>
+                        <th>Prescription</th>
+                        <th>Doctor</th>
+                        <th>Next Check-up</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="doctorHistoryTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     ATTENDER PANEL
+===================================================== -->
+
+<section
+    id="attenderPanel"
+    class="role-panel">
+
+    <div class="section">
+
+        <div class="section-title">
+            Register New Patient
+        </div>
+
+        <div class="section-subtitle">
+            Enter basic patient information
+        </div>
+
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>
+                    Patient Name
+                </label>
+
+                <input
+                    id="attenderName"
+                    placeholder="Full name">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Age
+                </label>
+
+                <input
+                    id="attenderAge"
+                    type="number"
+                    placeholder="Age">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Gender
+                </label>
+
+                <select id="attenderGender">
+
+                    <option value="">
+                        Select
+                    </option>
+
+                    <option>
+                        Male
+                    </option>
+
+                    <option>
+                        Female
+                    </option>
+
+                    <option>
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Phone
+                </label>
+
+                <input
+                    id="attenderPhone"
+                    placeholder="Phone number">
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <button
+            class="btn btn-primary"
+            onclick="registerPatient()">
+
+            Register Patient
+
+        </button>
+
+        <div
+            id="registrationResult"
+            class="notice"
+            style="display:none; margin-top:15px;">
+
+        </div>
+
+    </div>
+
+
+    <div class="section">
+
+        <div class="section-title">
+            Search Patient
+        </div>
+
+        <div class="search-row">
+
+            <input
+                id="attenderSearch"
+                placeholder="Patient ID / Name / Phone">
+
+            <button
+                class="btn btn-secondary"
+                onclick="searchPatient()">
+
+                Search
+
+            </button>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Phone</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="attenderPatientTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PATIENT PANEL
+===================================================== -->
+
+<section
+    id="patientPanel"
+    class="role-panel">
+
+
+    <div class="token-box">
+
+        <div class="token-label">
+            YOUR TOKEN
+        </div>
+
+        <div
+            class="token-number"
+            id="patientToken">
+            -
+        </div>
+
+        <div
+            class="token-info"
+            id="patientQueueStatus">
+            Checking queue...
+        </div>
+
+    </div>
+
+
+    <div class="info-grid">
+
+        <div class="info-box">
+
+            <h3 id="patientPosition">
+                -
+            </h3>
+
+            <p>
+                Queue Position
+            </p>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <h3 id="patientAhead">
+                -
+            </h3>
+
+            <p>
+                People Ahead
+            </p>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <h3 id="patientWait">
+                -
+            </h3>
+
+            <p>
+                Estimated Wait
+            </p>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <h3 id="patientNextCheckup">
+                -
+            </h3>
+
+            <p>
+                Next Check-up
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="section">
+
+        <div class="section-title">
+            My Medical History
+        </div>
+
+        <div class="section-subtitle">
+            Previous visits and medical records
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Date</th>
+                        <th>Disease</th>
+                        <th>Diagnosis</th>
+                        <th>Prescription</th>
+                        <th>Doctor</th>
+                        <th>Next Check-up</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="patientHistoryTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<script>
+
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+let currentUser = null;
+
+
+/* =====================================================
+   LOAD USER
+===================================================== */
+
+async function loadUser() {
+
+    try {
+
+        const response =
+            await fetch("/api/me");
+
+        const data =
+            await response.json();
+
+        if (!data.success) {
+
+            window.location.href =
+                "/login";
+
+            return;
+        }
+
+        currentUser = data;
+
+        document.getElementById(
+            "userName"
+        ).textContent =
+            data.full_name || data.username;
+
+        document.getElementById(
+            "userRole"
+        ).textContent =
+            data.role;
+
+        document.getElementById(
+            "welcomeText"
+        ).textContent =
+            "Welcome, " +
+            (data.full_name || data.username);
+
+        showRolePanel(data.role);
+
+    } catch (error) {
+
+        window.location.href =
+            "/login";
+    }
+}
+
+
+/* =====================================================
+   SHOW ROLE PANEL
+===================================================== */
+
+function showRolePanel(role) {
+
+    document
+        .querySelectorAll(".role-panel")
+        .forEach(panel => {
+
+            panel.classList.remove("active");
+
+        });
+
+
+    if (role === "admin") {
+
+        document
+            .getElementById("adminPanel")
+            .classList.add("active");
+
+        loadAdminData();
+
+    }
+
+    else if (role === "receptionist") {
+
+        document
+            .getElementById("receptionistPanel")
+            .classList.add("active");
+
+        loadReceptionistData();
+
+    }
+
+    else if (role === "doctor") {
+
+        document
+            .getElementById("doctorPanel")
+            .classList.add("active");
+
+        loadDoctorPatients();
+
+    }
+
+    else if (role === "attender") {
+
+        document
+            .getElementById("attenderPanel")
+            .classList.add("active");
+
+    }
+
+    else if (role === "patient") {
+
+        document
+            .getElementById("patientPanel")
+            .classList.add("active");
+
+        loadPatientData();
+
+    }
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+async function logout() {
+
+    await fetch(
+        "/api/logout",
+        {
+            method: "POST"
+        }
+    );
+
+    window.location.href =
+        "/login";
+}
+
+
+/* =====================================================
+   ADMIN DATA
+===================================================== */
+
+async function loadAdminData() {
+
+    await loadAdminReports();
+
+    await loadFollowups(
+        "adminFollowupTable"
+    );
+}
+
+
+async function loadAdminReports() {
+
+    const response =
+        await fetch(
+            "/api/admin/reports"
+        );
+
+    const data =
+        await response.json();
+
+    document.getElementById(
+        "adminPatients"
+    ).textContent =
+        data.total_patients;
+
+    document.getElementById(
+        "adminVisits"
+    ).textContent =
+        data.total_visits;
+
+    document.getElementById(
+        "adminQueue"
+    ).textContent =
+        data.total_queue;
+
+    document.getElementById(
+        "adminFollowups"
+    ).textContent =
+        data.pending_followups;
+}
+
+
+/* =====================================================
+   SAVE MEDICAL RECORD
+===================================================== */
+
+async function saveMedicalRecord() {
+
+    const patientId =
+        document.getElementById(
+            "adminPatientId"
+        ).value.trim();
+
+    if (!patientId) {
+
+        alert("Please enter Patient ID");
+
+        return;
+    }
+
+
+    const data = {
+
+        patient_id:
+            patientId,
+
+        token:
+            document.getElementById(
+                "adminToken"
+            ).value,
+
+        visit_date:
+            document.getElementById(
+                "adminVisitDate"
+            ).value,
+
+        disease:
+            document.getElementById(
+                "adminDisease"
+            ).value,
+
+        diagnosis:
+            document.getElementById(
+                "adminDiagnosis"
+            ).value,
+
+        prescription:
+            document.getElementById(
+                "adminPrescription"
+            ).value,
+
+        doctor:
+            document.getElementById(
+                "adminDoctor"
+            ).value,
+
+        notes:
+            document.getElementById(
+                "adminNotes"
+            ).value,
+
+        next_checkup:
+            document.getElementById(
+                "adminNextCheckup"
+            ).value
+    };
+
+
+    const response =
+        await fetch(
+            "/api/admin/medical-record",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type":
+                        "application/json"
+                },
+
+                body:
+                    JSON.stringify(data)
+            }
+        );
+
+
+    const result =
+        await response.json();
+
+
+    if (result.success) {
+
+        alert(
+            "Medical record saved successfully"
+        );
+
+        document.getElementById(
+            "adminPatientId"
+        ).value = "";
+
+        document.getElementById(
+            "adminToken"
+        ).value = "";
+
+        document.getElementById(
+            "adminDisease"
+        ).value = "";
+
+        document.getElementById(
+            "adminDiagnosis"
+        ).value = "";
+
+        document.getElementById(
+            "adminPrescription"
+        ).value = "";
+
+        document.getElementById(
+            "adminDoctor"
+        ).value = "";
+
+        document.getElementById(
+            "adminNotes"
+        ).value = "";
+
+        document.getElementById(
+            "adminNextCheckup"
+        ).value = "";
+
+        loadAdminReports();
+
+    }
+
+    else {
+
+        alert(
+            result.message
+        );
+    }
+}
+
+
+/* =====================================================
+   HISTORY
+===================================================== */
+
+async function loadHistory(patientId) {
+
+    patientId =
+        String(patientId || "").trim();
+
+    if (!patientId) {
+
+        alert("Enter Patient ID");
+
+        return;
+    }
+
+
+    const response =
+        await fetch(
+            "/api/history?patient_id=" +
+            encodeURIComponent(patientId)
+        );
+
+
+    const data =
+        await response.json();
+
+
+    let tableId =
+        "adminHistoryTable";
+
+
+    if (
+        currentUser &&
+        currentUser.role === "doctor"
+    ) {
+
+        tableId =
+            "doctorHistoryTable";
+    }
+
+
+    const table =
+        document.getElementById(
+            tableId
+        );
+
+
+    table.innerHTML = "";
+
+
+    if (data.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="7">
+                    No medical history found
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+
+    data.forEach(row => {
+
+        table.innerHTML += `
+
+            <tr>
+
+                <td>
+                    ${row.visit_date || "-"}
+                </td>
+
+                <td>
+                    ${row.disease || "-"}
+                </td>
+
+                <td>
+                    ${row.diagnosis || "-"}
+                </td>
+
+                <td>
+                    ${row.prescription || "-"}
+                </td>
+
+                <td>
+                    ${row.doctor || "-"}
+                </td>
+
+                <td>
+                    ${row.next_checkup || "-"}
+                </td>
+
+                ${
+                    currentUser &&
+                    currentUser.role === "admin"
+                    ?
+                    `
+                    <td>
+                        ${row.followup_status || "-"}
+                    </td>
+                    `
+                    :
+                    ""
+                }
+
+            </tr>
+
+        `;
+    });
+}
+
+
+/* =====================================================
+   FOLLOWUPS
+===================================================== */
+
+async function loadFollowups(tableId) {
+
+    const response =
+        await fetch(
+            "/api/followups"
+        );
+
+    const data =
+        await response.json();
+
+    const table =
+        document.getElementById(
+            tableId
+        );
+
+    table.innerHTML = "";
+
+
+    if (data.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="5">
+                    No follow-up records
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+
+    data.forEach(row => {
+
+        let statusClass =
+            "status-upcoming";
+
+        if (
+            row.status_display ===
+            "OVERDUE"
+        ) {
+
+            statusClass =
+                "status-overdue";
+
+        }
+
+        else if (
+            row.status_display ===
+            "DUE TODAY"
+        ) {
+
+            statusClass =
+                "status-today";
+        }
+
+
+        table.innerHTML += `
+
+            <tr>
+
+                <td>
+                    ${row.patient_id}
+                    <br>
+                    <small>
+                        ${row.name}
+                    </small>
+                </td>
+
+                <td>
+                    ${row.phone || "-"}
+                </td>
+
+                <td>
+                    ${row.next_checkup}
+                </td>
+
+                <td>
+
+                    <span class="status ${statusClass}">
+                        ${row.status_display}
+                    </span>
+
+                </td>
+
+                <td>
+
+                    <button
+                        class="btn btn-secondary"
+                        onclick="updateFollowup(
+                            ${row.id},
+                            'Called'
+                        )">
+
+                        Called
+
+                    </button>
+
+                    <button
+                        class="btn btn-success"
+                        onclick="updateFollowup(
+                            ${row.id},
+                            'Attended'
+                        )">
+
+                        Attended
+
+                    </button>
+
+                </td>
+
+            </tr>
+
+        `;
+    });
+}
+
+
+/* =====================================================
+   UPDATE FOLLOWUP
+===================================================== */
+
+async function updateFollowup(
+    visitId,
+    status
+) {
+
+    const response =
+        await fetch(
+            "/api/followup-status",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type":
+                        "application/json"
+                },
+
+                body:
+                    JSON.stringify({
+                        visit_id:
+                            visitId,
+
+                        status:
+                            status
+                    })
+            }
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if (data.success) {
+
+        alert(
+            "Follow-up status updated"
+        );
+
+        if (
+            currentUser.role ===
+            "admin"
+        ) {
+
+            loadFollowups(
+                "adminFollowupTable"
+            );
+
+        }
+
+        else {
+
+            loadFollowups(
+                "recepFollowupTable"
+            );
+        }
+
+    }
+
+    else {
+
+        alert(
+            data.message ||
+            "Update failed"
+        );
+    }
+}
+
+
+/* =====================================================
+   RECEPTIONIST
+===================================================== */
+
+async function loadReceptionistData() {
+
+    await loadStats();
+
+    await loadQueue();
+
+    await loadFollowups(
+        "recepFollowupTable"
+    );
+}
+
+
+async function loadStats() {
+
+    const response =
+        await fetch(
+            "/api/stats"
+        );
+
+    const data =
+        await response.json();
+
+    document.getElementById(
+        "recepWaiting"
+    ).textContent =
+        data.waiting;
+
+    document.getElementById(
+        "recepCompleted"
+    ).textContent =
+        data.completed;
+
+    document.getElementById(
+        "recepPatients"
+    ).textContent =
+        data.patients;
+
+    document.getElementById(
+        "recepCrowd"
+    ).textContent =
+        data.crowd;
+}
+
+
+/* =====================================================
+   GENERATE TOKEN
+===================================================== */
+
+async function generateToken() {
+
+    const patientId =
+        document.getElementById(
+            "recepPatientId"
+        ).value.trim();
+
+
+    if (!patientId) {
+
+        alert(
+            "Enter Patient ID"
+        );
+
+        return;
+    }
+
+
+    const response =
+        await fetch(
+            "/api/add",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type":
+                        "application/json"
+                },
+
+                body:
+                    JSON.stringify({
+                        patient_id:
+                            patientId
+                    })
+            }
+        );
+
+
+    const data =
+        await response.json();
+
+
+    const result =
+        document.getElementById(
+            "tokenResult"
+        );
+
+
+    result.style.display =
+        "block";
+
+
+    if (data.success) {
+
+        result.innerHTML = `
+            <strong>
+                Token Generated!
+            </strong>
+            Patient:
+            ${data.name}
+            |
+            Token:
+            <strong>
+                ${data.token}
+            </strong>
+        `;
+
+        document.getElementById(
+            "recepPatientId"
+        ).value = "";
+
+        loadStats();
+
+        loadQueue();
+
+    }
+
+    else {
+
+        result.innerHTML =
+            data.message;
+    }
+}
+
+
+/* =====================================================
+   LOAD QUEUE
+===================================================== */
+
+async function loadQueue() {
+
+    const response =
+        await fetch(
+            "/api/queue"
+        );
+
+    const data =
+        await response.json();
+
+
+    const table =
+        document.getElementById(
+            "recepQueueTable"
+        );
+
+    table.innerHTML = "";
+
+
+    if (data.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6">
+                    Queue is empty
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+
+    data.forEach(row => {
+
+        table.innerHTML += `
+
+            <tr>
+
+                <td>
+                    ${row.position}
+                </td>
+
+                <td>
+                    <strong>
+                        ${row.token}
+                    </strong>
+                </td>
+
+                <td>
+                    ${row.patient_id}
+                </td>
+
+                <td>
+                    ${row.name}
+                </td>
+
+                <td>
+                    ${row.people_ahead}
+                </td>
+
+                <td>
+                    ${row.estimated_wait}
+                    minutes
+                </td>
+
+            </tr>
+
+        `;
+    });
+}
+
+
+/* =====================================================
+   COMPLETE NEXT
+===================================================== */
+
+async function completeNextToken() {
+
+    const response =
+        await fetch(
+            "/api/next",
+            {
+                method: "POST"
+            }
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if (data.success) {
+
+        alert(
+            data.message
+        );
+
+        loadStats();
+
+        loadQueue();
+
+    }
+
+    else {
+
+        alert(
+            data.message
+        );
+    }
+}
+
+
+/* =====================================================
+   DOCTOR
+===================================================== */
+
+async function loadDoctorPatients() {
+
+    const response =
+        await fetch(
+            "/api/doctor-patients"
+        );
+
+
+    const data =
+        await response.json();
+
+
+    const table =
+        document.getElementById(
+            "doctorPatientTable"
+        );
+
+
+    table.innerHTML = "";
+
+
+    if (data.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="7">
+                    No patients found
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+
+    data.forEach(row => {
+
+        table.innerHTML += `
+
+            <tr>
+
+                <td>
+                    ${row.patient_id}
+                </td>
+
+                <td>
+                    ${row.name}
+                </td>
+
+                <td>
+                    ${row.age || "-"}
+                </td>
+
+                <td>
+                    ${row.gender || "-"}
+                </td>
+
+                <td>
+                    ${row.phone || "-"}
+                </td>
+
+                <td>
+                    ${row.last_visit || "-"}
+                </td>
+
+                <td>
+
+                    <button
+                        class="btn btn-secondary"
+                        onclick="
+                        document.getElementById(
+                            'doctorHistoryPatientId'
+                        ).value =
+                            '${row.patient_id}';
+
+                        loadHistory(
+                            '${row.patient_id}'
+                        );
+                        ">
+
+                        View
+
+                    </button>
+
+                </td>
+
+            </tr>
+
+        `;
+    });
+}
+
+
+/* =====================================================
+   ATTENDER
+===================================================== */
+
+async function registerPatient() {
+
+    const name =
+        document.getElementById(
+            "attenderName"
+        ).value.trim();
+
+    const age =
+        document.getElementById(
+            "attenderAge"
+        ).value;
+
+    const gender =
+        document.getElementById(
+            "attenderGender"
+        ).value;
+
+    const phone =
+        document.getElementById(
+            "attenderPhone"
+        ).value.trim();
+
+
+    if (!name) {
+
+        alert(
+            "Enter patient name"
+        );
+
+        return;
+    }
+
+
+    const response =
+        await fetch(
+            "/api/register-patient",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type":
+                        "application/json"
+                },
+
+                body:
+                    JSON.stringify({
+                        name: name,
+                        age: age,
+                        gender: gender,
+                        phone: phone
+                    })
+            }
+        );
+
+
+    const data =
+        await response.json();
+
+
+    const result =
+        document.getElementById(
+            "registrationResult"
+        );
+
+
+    result.style.display =
+        "block";
+
+
+    if (data.success) {
+
+        result.innerHTML = `
+
+            <strong>
+                Patient Registered Successfully
+            </strong>
+
+            <br>
+
+            Patient ID:
+            <strong>
+                ${data.patient_id}
+            </strong>
+
+            <br>
+
+            Login Username:
+            <strong>
+                ${data.username}
+            </strong>
+
+            <br>
+
+            Login Password:
+            <strong>
+                ${data.password}
+            </strong>
+
+        `;
+
+
+        document.getElementById(
+            "attenderName"
+        ).value = "";
+
+        document.getElementById(
+            "attenderAge"
+        ).value = "";
+
+        document.getElementById(
+            "attenderGender"
+        ).value = "";
+
+        document.getElementById(
+            "attenderPhone"
+        ).value = "";
+
+    }
+
+    else {
+
+        result.innerHTML =
+            data.message;
+    }
+}
+
+
+/* =====================================================
+   SEARCH PATIENT
+===================================================== */
+
+async function searchPatient() {
+
+    const keyword =
+        document.getElementById(
+            "attenderSearch"
+        ).value.trim();
+
+
+    const response =
+        await fetch(
+            "/api/search-patient?q=" +
+            encodeURIComponent(
+                keyword
+            )
+        );
+
+
+    const data =
+        await response.json();
+
+
+    const table =
+        document.getElementById(
+            "attenderPatientTable"
+        );
+
+
+    table.innerHTML = "";
+
+
+    if (data.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6">
+                    No patients found
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+
+    data.forEach(row => {
+
+        table.innerHTML += `
+
+            <tr>
+
+                <td>
+                    ${row.patient_id}
+                </td>
+
+                <td>
+                    ${row.name}
+                </td>
+
+                <td>
+                    ${row.age || "-"}
+                </td>
+
+                <td>
+                    ${row.gender || "-"}
+                </td>
+
+                <td>
+                    ${row.phone || "-"}
+                </td>
+
+                <td>
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="
+                        addPatientToQueue(
+                            '${row.patient_id}'
+                        )">
+
+                        Add to Queue
+
+                    </button>
+
+                </td>
+
+            </tr>
+
+        `;
+    });
+}
+
+
+/* =====================================================
+   ADD PATIENT TO QUEUE
+===================================================== */
+
+async function addPatientToQueue(
+    patientId
+) {
+
+    const response =
+        await fetch(
+            "/api/add",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type":
+                        "application/json"
+                },
+
+                body:
+                    JSON.stringify({
+                        patient_id:
+                            patientId
+                    })
+            }
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if (data.success) {
+
+        alert(
+            "Token " +
+            data.token +
+            " generated for " +
+            data.name
+        );
+
+    }
+
+    else {
+
+        alert(
+            data.message
+        );
+    }
+}
+
+
+/* =====================================================
+   PATIENT
+===================================================== */
+
+async function loadPatientData() {
+
+    await loadPatientQueue();
+
+    await loadPatientHistory();
+}
+
+
+async function loadPatientQueue() {
+
+    const response =
+        await fetch(
+            "/api/my-queue"
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if (!data.waiting) {
+
+        document.getElementById(
+            "patientToken"
+        ).textContent =
+            "-";
+
+        document.getElementById(
+            "patientPosition"
+        ).textContent =
+            "-";
+
+        document.getElementById(
+            "patientAhead"
+        ).textContent =
+            "-";
+
+        document.getElementById(
+            "patientWait"
+        ).textContent =
+            "-";
+
+        document.getElementById(
+            "patientQueueStatus"
+        ).textContent =
+            "You are not currently in the waiting queue.";
+
+        return;
+    }
+
+
+    document.getElementById(
+        "patientToken"
+    ).textContent =
+        data.token;
+
+
+    document.getElementById(
+        "patientPosition"
+    ).textContent =
+        data.position;
+
+
+    document.getElementById(
+        "patientAhead"
+    ).textContent =
+        data.people_ahead;
+
+
+    document.getElementById(
+        "patientWait"
+    ).textContent =
+        data.estimated_wait +
+        " min";
+
+
+    document.getElementById(
+        "patientQueueStatus"
+    ).textContent =
+        "Your token is active in the queue.";
+}
+
+
+async function loadPatientHistory() {
+
+    const response =
+        await fetch(
+            "/api/history"
+        );
+
+
+    const data =
+        await response.json();
+
+
+    const table =
+        document.getElementById(
+            "patientHistoryTable"
+        );
+
+
+    table.innerHTML = "";
+
+
+    if (data.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6">
+                    No medical history available
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+
+    const latest =
+        data[0];
+
+
+    document.getElementById(
+        "patientNextCheckup"
+    ).textContent =
+        latest.next_checkup ||
+        "-";
+
+
+    data.forEach(row => {
+
+        table.innerHTML += `
+
+            <tr>
+
+                <td>
+                    ${row.visit_date || "-"}
+                </td>
+
+                <td>
+                    ${row.disease || "-"}
+                </td>
+
+                <td>
+                    ${row.diagnosis || "-"}
+                </td>
+
+                <td>
+                    ${row.prescription || "-"}
+                </td>
+
+                <td>
+                    ${row.doctor || "-"}
+                </td>
+
+                <td>
+                    ${row.next_checkup || "-"}
+                </td>
+
+            </tr>
+
+        `;
+    });
+}
+
+
+/* =====================================================
+   START
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        loadUser();
+
+    }
+);
+
+</script>
+
+</body>
+</html>
